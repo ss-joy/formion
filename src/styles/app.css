@@ -1,0 +1,88 @@
+@import "@fontsource-variable/schibsted-grotesk/index.css";
+
+/*
+ * The look comes from carbon copy forms: a white sheet to fill in, a pink copy to
+ * keep, a yellow one below it, and blue ballpoint ink.
+ */
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --yellow: #ffe04a;
+  --pink: #ffbfd3;
+  --pink-light: #ffe9f0;
+  --blue: #2233d9;
+  --blue-dark: #1825a8;
+  --blue-light: #eceefe;
+  --ink: #17171f;
+  --muted: #5d5d6b;
+  --line: #d9d9e0;
+  --ground: #f4f4f7;
+  --danger: #c0143c;
+  --danger-light: #fdecf0;
+  --shadow: 0 1px 2px rgb(23 23 31 / 0.08), 0 12px 32px -12px rgb(23 23 31 / 0.22);
+  --gutter: max(20px, calc((100% - 1200px) / 2));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 16px/1.5 "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.message {
+  padding: 64px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,10 +1,13 @@
+import type { Prisma } from "~/generated/prisma/client";
 import type { Form } from "~/lib/forms";
 import { prisma } from "./db.server";
 
 /** A form with its fields and options in display order, or null. */
-export function findForm(id: number): Promise<Form | null> {
+export function findForm(
+  where: Prisma.FormWhereUniqueInput,
+): Promise<Form | null> {
   return prisma.form.findUnique({
-    where: { id },
+    where,
     select: {
       id: true,
       title: true,

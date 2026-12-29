@@ -7,12 +7,12 @@ import { prisma } from "./db.server";
 import { findForm } from "./form-query.server";
 import { removeUploads } from "./uploads.server";
 
-const id = z.number().int().positive().max(2147483647);
+const formId = z.string().min(1);
 
 export const getPublicForm = createServerFn()
-  .validator(id)
+  .validator(formId)
   .handler(async ({ data }) => {
-    const form = await findForm(data);
+    const form = await findForm({ id: data });
     if (!form) throw notFound();
     return form;
   });
@@ -65,12 +65,12 @@ async function toStoredValue(field: Field, answer: AnswerValue | undefined) {
 export const submitResponse = createServerFn({ method: "POST" })
   .validator(
     z.object({
-      formId: id,
+      formId,
       answers: z.record(z.string(), z.union([z.string(), z.array(z.string())])),
     }),
   )
   .handler(async ({ data }) => {
-    const form = await findForm(data.formId);
+    const form = await findForm({ id: data.formId });
     if (!form) throw notFound();
 
     const answers = await Promise.all(

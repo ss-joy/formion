@@ -1,0 +1,152 @@
+.page {
+  min-height: 100vh;
+  padding: clamp(20px, 7vh, 72px) 16px 72px;
+  background: var(--yellow);
+}
+
+/* The white sheet, with the edge of its pink copy below it */
+.sheet {
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 48px);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 10px 0 -2px var(--pink), var(--shadow);
+}
+
+.sheet h1 {
+  margin-bottom: 36px;
+  font-size: clamp(30px, 6vw, 40px);
+}
+
+.sheet form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sheet button[type="submit"] {
+  min-height: 50px;
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.label {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.label small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.required {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 15px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker {
+  width: 100%;
+}
+
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 26px 16px;
+  border: 2px dashed #a3a3b0;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropZone:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.dropZone svg {
+  color: var(--blue);
+  font-size: 30px;
+}
+
+.dropZone b {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dropZone small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid #a3a3b0;
+  border-radius: 8px;
+}
+
+.file > svg {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+
+.file > span {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file button {
+  display: grid;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 19px;
+  place-items: center;
+}
+
+.file button:hover {
+  background: var(--ground);
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ground);
+}
+
+.progress div {
+  height: 100%;
+  background: var(--blue);
+}

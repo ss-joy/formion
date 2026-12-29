@@ -1,0 +1,46 @@
+.page {
+  --gutter: max(20px, calc((100% - 1040px) / 2));
+  min-height: 100vh;
+  background: var(--ground);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 68px;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.user {
+  overflow: hidden;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logout:hover {
+  background: var(--ground);
+}
+
+.content {
+  padding: 44px var(--gutter) 96px;
+}

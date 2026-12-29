@@ -1,0 +1,60 @@
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+}
+
+.option > span {
+  display: grid;
+  width: 32px;
+  height: 44px;
+  color: var(--muted);
+  font-size: 18px;
+  place-items: center;
+}
+
+.option input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 8px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.option input:focus {
+  border-bottom: 2px solid var(--blue);
+  outline: none;
+}
+
+.option button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  place-items: center;
+}
+
+.option button:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 650;
+}

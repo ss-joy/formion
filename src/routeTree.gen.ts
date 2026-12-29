@@ -10,22 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as FormsFormIdRouteImport } from './routes/forms.$formId'
-import { Route as AdminFormsFormIdRouteImport } from './routes/admin/forms.$formId'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiFilesSavedNameRouteImport } from './routes/api/files/$savedName'
+import { Route as DashboardFormsFormIdRouteImport } from './routes/dashboard/forms.$formId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRouteRoute = AdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -33,100 +35,124 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRouteRoute,
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUploadsRoute = ApiUploadsRouteImport.update({
   id: '/api/uploads',
   path: '/api/uploads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 const FormsFormIdRoute = FormsFormIdRouteImport.update({
   id: '/forms/$formId',
   path: '/forms/$formId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminFormsFormIdRoute = AdminFormsFormIdRouteImport.update({
-  id: '/forms/$formId',
-  path: '/forms/$formId',
-  getParentRoute: () => AdminRouteRoute,
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFilesSavedNameRoute = ApiFilesSavedNameRouteImport.update({
   id: '/api/files/$savedName',
   path: '/api/files/$savedName',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardFormsFormIdRoute = DashboardFormsFormIdRouteImport.update({
+  id: '/forms/$formId',
+  path: '/forms/$formId',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/forms/$formId': typeof FormsFormIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/forms/$formId': typeof AdminFormsFormIdRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$savedName': typeof ApiFilesSavedNameRoute
+  '/dashboard/forms/$formId': typeof DashboardFormsFormIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/forms/$formId': typeof FormsFormIdRoute
-  '/admin': typeof AdminIndexRoute
-  '/admin/forms/$formId': typeof AdminFormsFormIdRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$savedName': typeof ApiFilesSavedNameRoute
+  '/dashboard/forms/$formId': typeof DashboardFormsFormIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/forms/$formId': typeof FormsFormIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/forms/$formId': typeof AdminFormsFormIdRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$savedName': typeof ApiFilesSavedNameRoute
+  '/dashboard/forms/$formId': typeof DashboardFormsFormIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
+    | '/dashboard'
     | '/login'
+    | '/signup'
     | '/api/uploads'
     | '/forms/$formId'
-    | '/admin/'
-    | '/admin/forms/$formId'
+    | '/dashboard/'
+    | '/api/auth/$'
     | '/api/files/$savedName'
+    | '/dashboard/forms/$formId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
+    | '/signup'
     | '/api/uploads'
     | '/forms/$formId'
-    | '/admin'
-    | '/admin/forms/$formId'
+    | '/dashboard'
+    | '/api/auth/$'
     | '/api/files/$savedName'
+    | '/dashboard/forms/$formId'
   id:
     | '__root__'
     | '/'
-    | '/admin'
+    | '/dashboard'
     | '/login'
+    | '/signup'
     | '/api/uploads'
     | '/forms/$formId'
-    | '/admin/'
-    | '/admin/forms/$formId'
+    | '/dashboard/'
+    | '/api/auth/$'
     | '/api/files/$savedName'
+    | '/dashboard/forms/$formId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
   FormsFormIdRoute: typeof FormsFormIdRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSavedNameRoute: typeof ApiFilesSavedNameRoute
 }
 
@@ -139,11 +165,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -153,12 +179,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRouteRoute
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/uploads': {
       id: '/api/uploads'
@@ -167,6 +193,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/forms/$formId': {
       id: '/forms/$formId'
       path: '/forms/$formId'
@@ -174,12 +207,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormsFormIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/forms/$formId': {
-      id: '/admin/forms/$formId'
-      path: '/forms/$formId'
-      fullPath: '/admin/forms/$formId'
-      preLoaderRoute: typeof AdminFormsFormIdRouteImport
-      parentRoute: typeof AdminRouteRoute
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/files/$savedName': {
       id: '/api/files/$savedName'
@@ -188,29 +221,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFilesSavedNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/forms/$formId': {
+      id: '/dashboard/forms/$formId'
+      path: '/forms/$formId'
+      fullPath: '/dashboard/forms/$formId'
+      preLoaderRoute: typeof DashboardFormsFormIdRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
   }
 }
 
-interface AdminRouteRouteChildren {
-  AdminIndexRoute: typeof AdminIndexRoute
-  AdminFormsFormIdRoute: typeof AdminFormsFormIdRoute
+interface DashboardRouteRouteChildren {
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardFormsFormIdRoute: typeof DashboardFormsFormIdRoute
 }
 
-const AdminRouteRouteChildren: AdminRouteRouteChildren = {
-  AdminIndexRoute: AdminIndexRoute,
-  AdminFormsFormIdRoute: AdminFormsFormIdRoute,
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardIndexRoute: DashboardIndexRoute,
+  DashboardFormsFormIdRoute: DashboardFormsFormIdRoute,
 }
 
-const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
-  AdminRouteRouteChildren,
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRouteRoute: AdminRouteRouteWithChildren,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
   LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
   ApiUploadsRoute: ApiUploadsRoute,
   FormsFormIdRoute: FormsFormIdRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSavedNameRoute: ApiFilesSavedNameRoute,
 }
 export const routeTree = rootRouteImport

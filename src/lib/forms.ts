@@ -1,4 +1,4 @@
-/** Form types and helpers shared by the server, the admin and the public pages. */
+/** Form types and helpers shared by the server, the dashboard and the public pages. */
 
 export const FIELD_TYPES = [
   "none",
@@ -27,7 +27,7 @@ export type Field = {
   options: FieldOption[];
 };
 
-export type Form = { id: number; title: string; fields: Field[] };
+export type Form = { id: string; title: string; fields: Field[] };
 
 export type FormResponse = {
   id: string;

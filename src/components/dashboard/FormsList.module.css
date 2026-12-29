@@ -1,0 +1,138 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.header h1 {
+  font-size: 38px;
+}
+
+.empty {
+  padding: 72px 24px;
+  border-radius: 10px;
+  background: var(--yellow);
+  text-align: center;
+}
+
+.empty h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 36px 28px;
+}
+
+/* A white sheet with the edges of its pink and yellow copies below it */
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  padding: 22px;
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 6px 0 -1px var(--pink), 0 12px 0 -2px var(--yellow), var(--shadow);
+  transition: transform 0.15s;
+}
+
+.sheet:hover {
+  transform: translateY(-4px);
+}
+
+.sheet > a {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-bottom: 2px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Makes the whole sheet clickable */
+.sheet > a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  content: "";
+}
+
+.sheet > a:focus-visible {
+  outline: none;
+}
+
+.sheet > a:focus-visible::after {
+  outline: 3px solid var(--blue);
+}
+
+.sheet p {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.menuButton {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 20px;
+  place-items: center;
+}
+
+.menuButton:hover,
+.menuButton[data-state="open"] {
+  background: var(--ground);
+}
+
+.menu {
+  z-index: 20;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.menuItem[data-highlighted] {
+  background: var(--ground);
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.danger[data-highlighted] {
+  background: var(--danger-light);
+}

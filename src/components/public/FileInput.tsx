@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
+import { FiPaperclip, FiTrash2, FiUploadCloud, FiX } from "react-icons/fi";
 import { MAX_FILE_SIZE, MAX_FILE_SIZE_MB } from "~/lib/forms";
 import { deleteUpload } from "~/server/public.functions";
+import styles from "./public.module.css";
 import {
   forgetUpload,
   recallUpload,
@@ -91,47 +93,38 @@ export function FileInput({ fieldId, value, onChange }: FileInputProps) {
   return (
     <>
       {progress !== null ? (
-        <div className="flex items-center gap-3 rounded-full bg-field px-6 py-3">
-          <div className="h-[7px] grow overflow-hidden rounded-md bg-white">
-            <div
-              className="h-full bg-accent"
-              style={{ width: `${progress}%` }}
-            />
+        <div className={styles.file}>
+          <div className={styles.progress}>
+            <div style={{ width: `${progress}%` }} />
           </div>
           <button
             type="button"
-            className="cursor-pointer"
             aria-label="Cancel upload"
             onClick={() => request.current?.abort()}
           >
-            <img src="/cross.svg" alt="" width={16} height={16} />
+            <FiX />
           </button>
         </div>
       ) : value && upload ? (
-        <div className="flex items-center gap-3 rounded-full bg-field px-6 py-3 text-brand">
-          <img src="/pdf-icon.svg" alt="" width={18} height={18} />
-          <span className="truncate">{upload.originalName}</span>
-          <button
-            type="button"
-            className="ml-auto shrink-0 cursor-pointer"
-            aria-label="Delete file"
-            onClick={removeFile}
-          >
-            <img src="/trash-icon-red.svg" alt="" width={18} height={18} />
+        <div className={styles.file}>
+          <FiPaperclip aria-hidden />
+          <span>{upload.originalName}</span>
+          <button type="button" aria-label="Delete file" onClick={removeFile}>
+            <FiTrash2 />
           </button>
         </div>
       ) : (
-        <div {...getRootProps({ className: "drop-zone" })}>
-          <img src="/cloud-upload.svg" alt="" width={32} height={25} />
+        <div {...getRootProps({ className: styles.dropZone })}>
+          <FiUploadCloud aria-hidden />
           <input {...getInputProps()} />
-          <span className="text-sm text-brand">
-            Drag and Drop File here <span className="text-muted">or</span>{" "}
-            <b className="underline">Browse</b>
+          <span>
+            Drop a file here or <b>browse</b>
           </span>
+          <small>Up to {MAX_FILE_SIZE_MB} MB</small>
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-1 text-accent">
+        <p role="alert" className={styles.error}>
           {error}
         </p>
       )}

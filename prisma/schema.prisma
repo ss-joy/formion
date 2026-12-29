@@ -11,31 +11,72 @@ datasource db {
   provider = "postgresql"
 }
 
-// ---------- Admin accounts ----------
+// ---------- Accounts (these tables are read and written by Better Auth) ----------
 
 model User {
-  id        String   @id @default(uuid())
-  name      String
-  /// Always stored in lower case
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false) @map("email_verified")
+  image         String?
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   sessions Session[]
+  accounts Account[]
+  forms    Form[]
 
   @@map("users")
 }
 
 model Session {
-  /// SHA-256 of the token in the browser cookie
   id        String   @id
+  token     String   @unique
   userId    String   @map("user_id")
   expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("sessions")
+}
+
+/// One way a user can log in. Holds the hashed password for email and password logins.
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at") @db.Timestamptz(3)
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at") @db.Timestamptz(3)
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([identifier])
+  @@map("verifications")
 }
 
 // ---------- Forms ----------
@@ -56,19 +97,23 @@ enum FieldType {
 }
 
 model Form {
-  id        Int      @id @default(autoincrement())
+  /// Random, because it is in the public link and must not be guessable
+  id        String   @id @default(nanoid(12))
+  userId    String   @map("user_id")
   title     String
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   fields    FormField[]
   responses FormResponse[]
 
+  @@index([userId])
   @@map("forms")
 }
 
 model FormField {
   id           Int       @id @default(autoincrement())
-  formId       Int       @map("form_id")
+  formId       String    @map("form_id")
   type         FieldType @default(none)
   name         String    @default("")
   placeholder  String    @default("")
@@ -103,7 +148,7 @@ model FieldOption {
 /// One submission of a form
 model FormResponse {
   id        String   @id @default(uuid())
-  formId    Int      @map("form_id")
+  formId    String   @map("form_id")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   form    Form         @relation(fields: [formId], references: [id], onDelete: Cascade)

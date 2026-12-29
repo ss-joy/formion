@@ -4,6 +4,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import type { KeyboardEvent, Ref } from "react";
 import type { AnswerValue, Field } from "~/lib/forms";
 import { FileInput } from "./FileInput";
+import styles from "./public.module.css";
 
 dayjs.extend(customParseFormat);
 
@@ -45,7 +46,7 @@ export function FieldInput(props: FieldInputProps) {
         <Input.TextArea
           {...common}
           ref={inputRef as Ref<never>}
-          rows={7}
+          rows={5}
           value={text}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -62,7 +63,7 @@ export function FieldInput(props: FieldInputProps) {
     case "checkbox":
       return (
         <Checkbox.Group
-          className="flex flex-col gap-1"
+          className={styles.choices}
           options={choices}
           value={list}
           onChange={onChange}
@@ -73,7 +74,7 @@ export function FieldInput(props: FieldInputProps) {
         <DatePicker
           {...common}
           ref={inputRef as Ref<never>}
-          className="w-full"
+          className={styles.picker}
           onKeyDown={keepFormOpen}
           value={text ? dayjs(text, DATE) : null}
           onChange={(date) => onChange(date ? date.format(DATE) : "")}
@@ -84,7 +85,7 @@ export function FieldInput(props: FieldInputProps) {
         <TimePicker
           {...common}
           ref={inputRef as Ref<never>}
-          className="w-full"
+          className={styles.picker}
           onKeyDown={keepFormOpen}
           use12Hours
           format="h:mm a"
