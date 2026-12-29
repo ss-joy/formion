@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { FiLink, FiMove, FiUploadCloud } from "react-icons/fi";
+import { FiLink, FiMove } from "react-icons/fi";
 import { ButtonLink, Logo } from "~/components/ui";
-import { MAX_FILE_SIZE_MB } from "~/lib/forms";
 import styles from "./LandingPage.module.css";
 import { LiveDemo } from "./LiveDemo";
 
@@ -39,14 +38,6 @@ const FIELD_TYPES = [
   },
   { name: "Date", sample: <span className={styles.box}>2027-03-18</span> },
   { name: "Time", sample: <span className={styles.box}>3:30 pm</span> },
-  {
-    name: "File upload",
-    sample: (
-      <span className={`${styles.box} ${styles.drop}`}>
-        <FiUploadCloud /> Up to {MAX_FILE_SIZE_MB} MB
-      </span>
-    ),
-  },
 ];
 
 const SAMPLE_ANSWERS = [
@@ -153,7 +144,7 @@ export function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
       </section>
 
       <section className={styles.types}>
-        <h2>Nine kinds of question</h2>
+        <h2>Eight kinds of question</h2>
         <ul>
           {FIELD_TYPES.map(({ name, sample }) => (
             <li key={name}>

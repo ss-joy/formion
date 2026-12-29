@@ -1,6 +1,7 @@
-import { Link, useRouter } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import { type FormEvent, type ReactNode, useState } from "react";
-import { Button, Logo } from "~/components/ui";
+import { Button } from "~/components/ui";
+import { AuthLayout } from "./AuthLayout";
 import styles from "./AuthPage.module.css";
 
 type Values = { name: string; email: string; password: string };
@@ -13,6 +14,9 @@ function describe(error: AuthError) {
   if (error.code === "INVALID_EMAIL_OR_PASSWORD") {
     return "Email or password is incorrect.";
   }
+  if (error.code === "INVALID_TOKEN") {
+    return "This link has expired or was already used. Ask for a new one.";
+  }
   if (error.code?.startsWith("USER_ALREADY_EXISTS")) {
     return "There is already an account with this email. Log in instead.";
   }
@@ -23,16 +27,19 @@ type AuthPageProps = {
   title: string;
   submitLabel: string;
   onSubmit: (values: Values) => Promise<{ error: AuthError | null }>;
+  /** Shown instead of the form when it worked. Without it, the dashboard opens. */
+  done?: ReactNode;
   footer: ReactNode;
   /** The inputs. */
   children: ReactNode;
 };
 
-/** The shared page around the login and the sign up form. */
+/** The page of the login, sign up and password forms. */
 export function AuthPage(props: AuthPageProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [isDone, setIsDone] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,6 +54,7 @@ export function AuthPage(props: AuthPageProps) {
         password: read("password"),
       });
       if (result.error) setError(describe(result.error));
+      else if (props.done) setIsDone(true);
       else {
         // Forget pages that were loaded while logged out
         router.clearCache();
@@ -61,28 +69,12 @@ export function AuthPage(props: AuthPageProps) {
   }
 
   return (
-    <div className={styles.page}>
-      <aside className={styles.side}>
-        <Link to="/" aria-label="Formion home">
-          <Logo />
-        </Link>
-        <div className={styles.sheets} aria-hidden>
-          <div className={styles.pink} />
-          <div className={styles.white}>
-            <i />
-            <b />
-            <i />
-            <b />
-            <i />
-            <b />
-            <em />
-          </div>
-        </div>
-      </aside>
-      <main className={styles.main}>
-        {/* POST keeps the password out of the URL if JavaScript has not loaded yet */}
-        <form method="post" className={styles.form} onSubmit={handleSubmit}>
-          <h1>{props.title}</h1>
+    <AuthLayout title={props.title} footer={props.footer}>
+      {isDone ? (
+        <p role="status">{props.done}</p>
+      ) : (
+        // POST keeps the password out of the URL if JavaScript has not loaded yet
+        <form method="post" className={styles.stack} onSubmit={handleSubmit}>
           {props.children}
           {error && (
             <p role="alert" className={styles.error}>
@@ -92,9 +84,8 @@ export function AuthPage(props: AuthPageProps) {
           <Button type="submit" disabled={isPending}>
             {props.submitLabel}
           </Button>
-          <p className={styles.footer}>{props.footer}</p>
         </form>
-      </main>
-    </div>
+      )}
+    </AuthLayout>
   );
 }

@@ -61,16 +61,6 @@
   background: var(--pink);
 }
 
-.fileLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--blue);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .options {
   display: flex;
   flex-wrap: wrap;

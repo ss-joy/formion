@@ -9,7 +9,6 @@ import { FIELD_TYPES, type FormResponse } from "~/lib/forms";
 import { loggedIn } from "./auth.functions";
 import { prisma } from "./db.server";
 import { findForm } from "./form-query.server";
-import { removeUploads } from "./uploads.server";
 
 const id = z.number().int().positive().max(2147483647);
 const formId = z.string().min(1);
@@ -120,13 +119,10 @@ export const deleteForm = createServerFn({ method: "POST" })
   .middleware([loggedIn])
   .validator(formId)
   .handler(async ({ data: formId, context }) => {
-    const owned = { id: formId, userId: context.user.id };
-    const files = await prisma.fileUpload.findMany({
-      where: { field: { form: owned } },
+    // Its fields, options and responses are deleted with it
+    await prisma.form.deleteMany({
+      where: { id: formId, userId: context.user.id },
     });
-    // Its fields, options, responses and uploads are deleted with it
-    await prisma.form.deleteMany({ where: owned });
-    await removeUploads(files.map((file) => file.savedName));
   });
 
 // ---------- Fields ----------
@@ -161,10 +157,9 @@ export const deleteField = createServerFn({ method: "POST" })
   .middleware([loggedIn])
   .validator(id)
   .handler(async ({ data: fieldId, context }) => {
-    const owned = { id: fieldId, form: { userId: context.user.id } };
-    const files = await prisma.fileUpload.findMany({ where: { field: owned } });
-    await prisma.formField.deleteMany({ where: owned });
-    await removeUploads(files.map((file) => file.savedName));
+    await prisma.formField.deleteMany({
+      where: { id: fieldId, form: { userId: context.user.id } },
+    });
   });
 
 // ---------- Radio and checkbox options ----------
@@ -208,15 +203,7 @@ export const deleteResponse = createServerFn({ method: "POST" })
   .middleware([loggedIn])
   .validator(z.uuid())
   .handler(async ({ data: responseId, context }) => {
-    const owned = { id: responseId, form: { userId: context.user.id } };
-    const answers = await prisma.formAnswer.findMany({
-      where: { response: owned, field: { type: "file" }, value: { not: null } },
+    await prisma.formResponse.deleteMany({
+      where: { id: responseId, form: { userId: context.user.id } },
     });
-    const savedNames = answers.flatMap(({ value }) => value ?? []);
-
-    await prisma.$transaction([
-      prisma.formResponse.deleteMany({ where: owned }),
-      prisma.fileUpload.deleteMany({ where: { savedName: { in: savedNames } } }),
-    ]);
-    await removeUploads(savedNames);
   });

@@ -91,7 +91,6 @@ enum FieldType {
   checkbox
   date
   time
-  file
 
   @@map("field_type")
 }
@@ -124,7 +123,6 @@ model FormField {
   form    Form          @relation(fields: [formId], references: [id], onDelete: Cascade)
   options FieldOption[]
   answers FormAnswer[]
-  uploads FileUpload[]
 
   @@index([formId])
   @@map("form_fields")
@@ -162,8 +160,8 @@ model FormAnswer {
   id         Int     @id @default(autoincrement())
   responseId String  @map("response_id")
   fieldId    Int     @map("field_id")
-  /// Null when left blank. Checkbox answers are a JSON list, dates are YYYY-MM-DD,
-  /// times are HH:mm and files are the saved file name.
+  /// Null when left blank. Checkbox answers are a JSON list, dates are YYYY-MM-DD
+  /// and times are HH:mm.
   value      String?
 
   response FormResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
@@ -172,17 +170,4 @@ model FormAnswer {
   @@unique([responseId, fieldId])
   @@index([fieldId])
   @@map("form_answers")
-}
-
-model FileUpload {
-  id           Int      @id @default(autoincrement())
-  fieldId      Int      @map("field_id")
-  savedName    String   @unique @map("saved_name")
-  originalName String   @map("original_name")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-
-  field FormField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
-
-  @@index([fieldId])
-  @@map("file_uploads")
 }

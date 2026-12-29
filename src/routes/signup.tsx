@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { AuthPage } from "~/components/auth/AuthPage";
+import { NewPasswordInput } from "~/components/auth/NewPasswordInput";
 import { Input } from "~/components/ui";
 import { authClient } from "~/lib/auth-client";
 import { getCurrentUser } from "~/server/auth.functions";
@@ -34,17 +35,7 @@ function SignupPage() {
         autoComplete="username"
         required
       />
-      {/* 8 to 128 characters are also the limits of Better Auth on the server */}
-      <Input
-        label="Password"
-        name="password"
-        type="password"
-        autoComplete="new-password"
-        hint="At least 8 characters"
-        minLength={8}
-        maxLength={128}
-        required
-      />
+      <NewPasswordInput label="Password" />
     </AuthPage>
   );
 }

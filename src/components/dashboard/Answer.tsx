@@ -1,4 +1,4 @@
-import { FiCircle, FiPaperclip, FiSquare } from "react-icons/fi";
+import { FiCircle, FiSquare } from "react-icons/fi";
 import { type Field, hasOptions, parseCheckboxAnswer } from "~/lib/forms";
 import styles from "./Responses.module.css";
 
@@ -24,18 +24,6 @@ function AnswerValue({ field, value }: { field: Field; value: string }) {
       return formatDate(value);
     case "time":
       return formatTime(value);
-    case "file":
-      return (
-        <a
-          href={`/api/files/${value}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.fileLink}
-        >
-          <FiPaperclip aria-hidden />
-          Open file
-        </a>
-      );
     default:
       return value;
   }

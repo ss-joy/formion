@@ -16,7 +16,6 @@ const TYPE_LABELS: Record<FieldType, string> = {
   checkbox: "Checkboxes",
   date: "Date",
   time: "Time",
-  file: "File upload",
 };
 
 /** A type can only change into one that existing answers still fit in. */
@@ -25,7 +24,6 @@ const INTERCHANGEABLE: FieldType[][] = [
   ["radio", "checkbox"],
   ["date"],
   ["time"],
-  ["file"],
 ];
 
 const toChoice = (type: FieldType) => ({ value: type, label: TYPE_LABELS[type] });

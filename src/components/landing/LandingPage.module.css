@@ -180,7 +180,7 @@
 
 .types ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
   margin-top: 36px;
@@ -219,15 +219,6 @@
   padding-block: 8px;
   line-height: 1.35;
   white-space: normal;
-}
-
-.drop {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  border-style: dashed;
-  border-color: var(--blue);
 }
 
 .choices {
@@ -375,11 +366,6 @@
 
   .types li {
     padding: 18px 16px 20px;
-  }
-
-  /* Nine cells in two columns: the last one fills its row */
-  .types li:last-child {
-    grid-column: 1 / -1;
   }
 
   .box {

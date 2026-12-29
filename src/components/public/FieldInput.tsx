@@ -3,7 +3,6 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import type { KeyboardEvent, Ref } from "react";
 import type { AnswerValue, Field } from "~/lib/forms";
-import { FileInput } from "./FileInput";
 import styles from "./public.module.css";
 
 dayjs.extend(customParseFormat);
@@ -93,8 +92,6 @@ export function FieldInput(props: FieldInputProps) {
           onChange={(time) => onChange(time ? time.format(TIME) : "")}
         />
       );
-    case "file":
-      return <FileInput fieldId={field.id} value={text} onChange={onChange} />;
     default:
       return (
         <Input

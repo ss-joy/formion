@@ -22,6 +22,8 @@ function LoginPage() {
       }
       footer={
         <>
+          <Link to="/forgot-password">Forgot your password?</Link>
+          <br />
           New to Formion? <Link to="/signup">Create an account</Link>
         </>
       }

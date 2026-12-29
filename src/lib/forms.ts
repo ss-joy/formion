@@ -10,7 +10,6 @@ export const FIELD_TYPES = [
   "checkbox",
   "date",
   "time",
-  "file",
 ] as const;
 
 export type FieldType = (typeof FIELD_TYPES)[number];
@@ -37,9 +36,6 @@ export type FormResponse = {
 /** Answers as the public form sends them: field id -> value. */
 export type AnswerValue = string | string[];
 export type Answers = Record<string, AnswerValue>;
-
-export const MAX_FILE_SIZE_MB = 50;
-export const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 /** Radio and checkbox fields are the ones with a list of options. */
 export const hasOptions = (type: FieldType) =>

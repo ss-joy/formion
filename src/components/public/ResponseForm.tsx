@@ -7,7 +7,6 @@ import type { Answers, AnswerValue, Field, Form } from "~/lib/forms";
 import { submitResponse } from "~/server/public.functions";
 import { FieldInput } from "./FieldInput";
 import styles from "./public.module.css";
-import { forgetUpload } from "./rememberedUploads";
 
 /** antd needs real colors here. They are the ones in app.css. */
 const THEME = {
@@ -55,7 +54,6 @@ export function ResponseForm({ form }: { form: Form }) {
       toast.error("Your response could not be sent. Please try again.");
       return;
     }
-    for (const field of form.fields) forgetUpload(field.id);
     reset(Object.fromEntries(form.fields.map(({ id }) => [id, ""])));
     toast.success("Thank you! Your response has been recorded.");
   }
