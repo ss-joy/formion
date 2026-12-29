@@ -1,0 +1,79 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 24px 24px 48px;
+  border-radius: 12px;
+  background: white;
+}
+
+.handle {
+  align-self: center;
+  height: 18px;
+  opacity: 0;
+}
+
+.card:hover .handle,
+.handle:focus-visible {
+  opacity: 1;
+}
+
+.body {
+  display: flex;
+  gap: 24px;
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 200px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+}
+
+.heading {
+  justify-content: flex-start;
+  gap: 6px;
+  color: rgb(87 83 78);
+  font-size: 18px;
+}
+
+.required {
+  background: rgb(129 140 248);
+}
+
+.required:hover {
+  background: rgb(165 180 252);
+}
+
+.delete {
+  background: rgb(251 113 133);
+}
+
+.delete:hover {
+  background: rgb(253 164 175);
+}
+
+@media (max-width: 768px) {
+  .body {
+    flex-direction: column;
+  }
+}

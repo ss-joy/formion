@@ -1,0 +1,35 @@
+.dialog {
+  width: min(600px, 95%);
+  margin: auto;
+  border: none;
+  border-radius: 5px;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dialog header,
+.dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.dialog footer {
+  justify-content: flex-end;
+  background: #eee;
+}
+
+.body {
+  padding: 44px;
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  background: #eee;
+}

@@ -1,0 +1,12 @@
+node_modules
+.output
+.nitro
+.tanstack
+dist
+.env
+.env.*
+!.env.example
+uploads
+src/generated
+*.tsbuildinfo
+.DS_Store

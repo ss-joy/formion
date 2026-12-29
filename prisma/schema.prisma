@@ -1,0 +1,143 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+  // Passing undefined to a query is an error instead of silently matching every row
+  previewFeatures        = ["strictUndefinedChecks"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Admin accounts ----------
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  /// Always stored in lower case
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  sessions Session[]
+
+  @@map("users")
+}
+
+model Session {
+  /// SHA-256 of the token in the browser cookie
+  id        String   @id
+  userId    String   @map("user_id")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+// ---------- Forms ----------
+
+enum FieldType {
+  none
+  text
+  textarea
+  number
+  email
+  radio
+  checkbox
+  date
+  time
+  file
+
+  @@map("field_type")
+}
+
+model Form {
+  id        Int      @id @default(autoincrement())
+  title     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  fields    FormField[]
+  responses FormResponse[]
+
+  @@map("forms")
+}
+
+model FormField {
+  id           Int       @id @default(autoincrement())
+  formId       Int       @map("form_id")
+  type         FieldType @default(none)
+  name         String    @default("")
+  placeholder  String    @default("")
+  optionalText String    @default("") @map("optional_text")
+  isRequired   Boolean   @default(false) @map("is_required")
+  sortOrder    Int       @default(0) @map("sort_order")
+
+  form    Form          @relation(fields: [formId], references: [id], onDelete: Cascade)
+  options FieldOption[]
+  answers FormAnswer[]
+  uploads FileUpload[]
+
+  @@index([formId])
+  @@map("form_fields")
+}
+
+/// Options of a radio or checkbox field
+model FieldOption {
+  id        Int    @id @default(autoincrement())
+  fieldId   Int    @map("field_id")
+  name      String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  field FormField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([fieldId])
+  @@map("field_options")
+}
+
+// ---------- Responses ----------
+
+/// One submission of a form
+model FormResponse {
+  id        String   @id @default(uuid())
+  formId    Int      @map("form_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  form    Form         @relation(fields: [formId], references: [id], onDelete: Cascade)
+  answers FormAnswer[]
+
+  @@index([formId])
+  @@map("form_responses")
+}
+
+model FormAnswer {
+  id         Int     @id @default(autoincrement())
+  responseId String  @map("response_id")
+  fieldId    Int     @map("field_id")
+  /// Null when left blank. Checkbox answers are a JSON list, dates are YYYY-MM-DD,
+  /// times are HH:mm and files are the saved file name.
+  value      String?
+
+  response FormResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  field    FormField    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@unique([responseId, fieldId])
+  @@index([fieldId])
+  @@map("form_answers")
+}
+
+model FileUpload {
+  id           Int      @id @default(autoincrement())
+  fieldId      Int      @map("field_id")
+  savedName    String   @unique @map("saved_name")
+  originalName String   @map("original_name")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  field FormField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([fieldId])
+  @@map("file_uploads")
+}

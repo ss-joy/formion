@@ -1,0 +1,11 @@
+# Wait 7 days before accepting newly published package versions (minutes).
+minimumReleaseAge: 10080
+
+# Only packages set to true may run code during installation.
+allowBuilds:
+  # Downloads Prisma's official migration engine
+  '@prisma/engines': true
+  # Only checks the Node version, not needed
+  prisma: false
+  esbuild: false
+  fsevents: false

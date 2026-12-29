@@ -1,0 +1,24 @@
+/* The look of a switch. The button around it holds the state in aria-checked. */
+.track {
+  position: relative;
+  width: 38px;
+  height: 18px;
+  border-radius: 12px;
+  background: rgb(90, 83, 83);
+}
+
+.ball {
+  position: absolute;
+  top: 1.5px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+[aria-checked="true"] .ball {
+  left: 21px;
+  background: rgb(142, 227, 116);
+}
