@@ -72,17 +72,14 @@
   padding: 40px 20px;
 }
 
-.stack {
+.form {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.column {
   width: min(380px, 100%);
 }
 
-.column h1 {
+.form h1 {
   margin-bottom: 8px;
   font-size: 36px;
 }
@@ -96,7 +93,6 @@
 }
 
 .footer {
-  line-height: 1.9;
   color: var(--muted);
   font-size: 15px;
 }
